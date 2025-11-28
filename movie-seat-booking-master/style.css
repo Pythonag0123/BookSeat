@@ -1,0 +1,576 @@
+/* Modern Cinema Seat Booking - Soft Pastel Theme */
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;600;700&family=Inter:wght@400;500;600;700&family=Limelight&display=swap');
+
+/* ==================== CSS CUSTOM PROPERTIES ==================== */
+:root {
+  /* Color Palette - Soft Pastel Theme */
+  --bg-gradient-start: #fef3f2;
+  --bg-gradient-mid: #fce7f3;
+  --bg-gradient-end: #f0f9ff;
+
+  --primary-coral: #fb7185;
+  --primary-mint: #34d399;
+  --primary-lavender: #c084fc;
+
+  --seat-available-start: #fda4af;
+  --seat-available-mid: #fb7185;
+  --seat-available-end: #f43f5e;
+
+  --seat-selected-start: #6ee7b7;
+  --seat-selected-mid: #34d399;
+  --seat-selected-end: #10b981;
+
+  --seat-occupied-start: #cbd5e1;
+  --seat-occupied-mid: #94a3b8;
+  --seat-occupied-end: #64748b;
+
+  --seat-hover-start: #c4b5fd;
+  --seat-hover-mid: #a78bfa;
+  --seat-hover-end: #8b5cf6;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.3);
+  --glass-border: rgba(251, 113, 133, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+
+  /* Text Colors */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-light: #f8fafc;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(251, 113, 133, 0.15);
+  --shadow-md: 0 4px 16px rgba(251, 113, 133, 0.2);
+  --shadow-lg: 0 8px 32px rgba(251, 113, 133, 0.25);
+  --shadow-glow: 0 0 20px rgba(251, 113, 133, 0.4);
+  --shadow-glow-lavender: 0 0 20px rgba(192, 132, 252, 0.4);
+  --shadow-glow-mint: 0 0 25px rgba(52, 211, 153, 0.5);
+}
+
+/* ==================== GLOBAL STYLES ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  align-items: center;
+  background: linear-gradient(135deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-gradient-mid) 50%,
+      var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  display: flex;
+  font-family: 'Inter', 'Dosis', sans-serif;
+  font-size: 10px;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--spacing-md);
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1 {
+  font-family: 'Limelight', cursive;
+  font-size: 5.2em;
+  margin: 0.5em 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-coral), var(--primary-lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 40px rgba(251, 113, 133, 0.3);
+  animation: fadeInDown 0.8s ease;
+}
+
+h2 {
+  font-size: 2.6em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-md);
+}
+
+h2,
+h3,
+h4,
+h5,
+h6,
+.row-label,
+.seat {
+  font-family: 'Dosis', sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ==================== MAIN CONTAINER ==================== */
+main {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  animation: fadeIn 1s ease;
+}
+
+main section {
+  margin-top: var(--spacing-lg);
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ==================== MOVIE SELECTION ==================== */
+#movie-selection {
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+  border: 2px solid var(--glass-border);
+  border-radius: 12px;
+  color: #1a1347;
+  padding: 1.2em 2.5em 1.2em 1.5em;
+  font-family: 'Dosis', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231a1347' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, right 1em center;
+}
+
+select:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: var(--primary-coral);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-lavender);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-lavender);
+}
+
+/* ==================== SEAT CONTAINER ==================== */
+.container {
+  min-width: 360px;
+  perspective: 750px;
+  width: 100%;
+  padding: var(--spacing-md);
+}
+
+#seating {
+  transform: rotateX(-15deg);
+  transition: transform var(--transition-slow);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==================== SEAT STYLES ==================== */
+.seat {
+  background: linear-gradient(145deg,
+      var(--seat-available-start),
+      var(--seat-available-mid) 50%,
+      var(--seat-available-end));
+  border-radius: 8px 8px 3px 3px;
+  color: transparent;
+  font-size: 1.4em;
+  font-weight: 900;
+  height: 32px;
+  width: 24px;
+  margin: 6px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+/* Seat Hover Effect */
+.row .seat:not(.occupied):not(.selected):hover {
+  background: linear-gradient(145deg,
+      var(--seat-hover-start),
+      var(--seat-hover-mid) 50%,
+      var(--seat-hover-end));
+  transform: scale(1.15) translateY(-2px);
+  box-shadow:
+    var(--shadow-md),
+    var(--shadow-glow-lavender),
+    inset 0 1px 3px rgba(255, 255, 255, 0.3);
+  color: var(--text-light);
+}
+
+/* Selected Seat */
+.seat.selected {
+  background: linear-gradient(145deg,
+      var(--seat-selected-start),
+      var(--seat-selected-mid) 50%,
+      var(--seat-selected-end));
+  transform: scale(1.05);
+  box-shadow:
+    var(--shadow-md),
+    var(--shadow-glow-mint),
+    inset 0 1px 3px rgba(255, 255, 255, 0.3);
+  animation: seatSelect 0.3s ease;
+}
+
+/* Occupied Seat */
+.seat.occupied {
+  background: linear-gradient(145deg,
+      var(--seat-occupied-start),
+      var(--seat-occupied-mid) 50%,
+      var(--seat-occupied-end));
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.seat.occupied div {
+  background-image: url('img/popcorn.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100%;
+  width: auto;
+}
+
+/* Seat Spacing (Aisle) */
+.row .seat:nth-of-type(4) {
+  margin-right: 32px;
+}
+
+.row .seat:nth-last-of-type(4) {
+  margin-left: 32px;
+}
+
+/* ==================== CINEMA SCREEN ==================== */
+#screen {
+  background-color: #f8fafc;
+  background-image: url('https://media.giphy.com/media/3o6Ztl7RvfwCp9mqhW/giphy.gif');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 60px 20px rgba(251, 113, 133, 0.3),
+    0 0 100px 40px rgba(192, 132, 252, 0.2),
+    inset 0 0 40px rgba(255, 255, 255, 0.1);
+  height: 350px;
+  margin-top: -100px;
+  transform: rotateZ(180deg) rotateX(-89deg);
+  width: 100%;
+  border-radius: 8px;
+  transition: box-shadow var(--transition-slow);
+}
+
+/* ==================== SEATING KEY/LEGEND ==================== */
+#seating-key {
+  align-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--text-primary);
+  display: flex;
+  font-family: 'Dosis', sans-serif;
+  font-size: 1.9em;
+  font-weight: 600;
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+  width: 100%;
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+  gap: var(--spacing-sm);
+  animation: fadeInUp 0.6s ease 0.4s both;
+}
+
+#seating-key .seat {
+  margin: 0 var(--spacing-sm);
+  pointer-events: none;
+}
+
+#seating-key .seat:first-child {
+  margin-left: 0;
+}
+
+/* ==================== TOTAL SECTION ==================== */
+#total {
+  text-align: center;
+  animation: fadeInUp 0.6s ease 0.5s both;
+}
+
+.text {
+  color: var(--text-primary);
+  font-size: 2.5em;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+.text span {
+  font-weight: 700;
+  color: var(--primary-mint);
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+}
+
+/* ==================== BUTTON STYLES ==================== */
+.btn {
+  background: linear-gradient(135deg, var(--primary-coral), var(--primary-lavender));
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 2em;
+  font-weight: 600;
+  padding: 0.8em 2em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--spacing-md);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seatSelect {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  body {
+    font-size: 9px;
+    padding: var(--spacing-sm);
+  }
+
+  main {
+    min-height: 100vh;
+    width: 100vw;
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 4.5em;
+    margin: 0.3em 0;
+  }
+
+  h2 {
+    margin: 0.3em 0;
+    max-width: 90%;
+  }
+
+  .btn {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.8em;
+  }
+
+  .container {
+    perspective: 0px;
+    max-width: 95%;
+    padding: var(--spacing-sm);
+  }
+
+  .row .seat {
+    margin: 4px;
+  }
+
+  #screen {
+    display: none;
+  }
+
+  #seating {
+    margin-top: var(--spacing-md);
+    transform: none;
+  }
+
+  #seating-key {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1.6em;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 450px) {
+  body {
+    font-size: 8px;
+    padding: 0.5rem;
+  }
+
+  h1 {
+    font-size: 4em;
+  }
+
+  h2 {
+    font-size: 2.2em;
+  }
+
+  .seat {
+    height: 28px;
+    width: 22px;
+    margin: 3px;
+    border-radius: 6px 6px 2px 2px;
+  }
+
+  .row .seat:nth-of-type(4) {
+    margin-right: 12px;
+  }
+
+  .row .seat:nth-last-of-type(4) {
+    margin-left: 12px;
+  }
+
+  select {
+    font-size: 16px;
+    padding: 1em 2em 1em 1.2em;
+  }
+
+  .text {
+    font-size: 2.2em;
+  }
+
+  .btn {
+    font-size: 1.6em;
+    padding: 0.7em 1.5em;
+  }
+
+  #seating-key {
+    font-size: 1.4em;
+    padding: var(--spacing-sm);
+    gap: 0.3rem;
+  }
+
+  #seating-key .seat {
+    margin: 0 0.3rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media screen and (max-width: 360px) {
+  .seat {
+    height: 26px;
+    width: 20px;
+    margin: 2px;
+  }
+
+  .row .seat:nth-of-type(4) {
+    margin-right: 8px;
+  }
+
+  .row .seat:nth-last-of-type(4) {
+    margin-left: 8px;
+  }
+}
